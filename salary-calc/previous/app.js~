@@ -1,0 +1,72 @@
+// ---- Dades IPC (base 2025 = 100) ----
+// Font: INE, IPC general, mitjana anual. Actualitza aquí cada gener.
+const IPC = {
+  2005: 64.383, 2006: 66.745, 2007: 68.725, 2008: 71.535,
+  2009: 71.649, 2010: 73.109, 2011: 75.488, 2012: 77.664,
+  2013: 79.006, 2014: 79.113, 2015: 78.976, 2016: 79.024,
+  2017: 80.755, 2018: 82.24,  2019: 82.945, 2020: 82.599,
+  2021: 85.012, 2022: 91.812, 2023: 94.921, 2024: 97.615,
+  2025: 100,    2026: 103.32
+};
+const ANY_ACTUAL = 2026;
+
+const eur = new Intl.NumberFormat("ca-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pct = new Intl.NumberFormat("ca-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+const anySel   = document.getElementById("pac-anyAnterior");
+const inAnt    = document.getElementById("pac-salariAnterior");
+const inAct    = document.getElementById("pac-salariActual");
+const btn      = document.getElementById("pac-btnCalcular");
+const resultat = document.getElementById("pac-resultat");
+
+// Omple el desplegable a partir de les dades
+Object.keys(IPC)
+  .map(Number)
+  .filter(y => y < ANY_ACTUAL)
+  .sort((a, b) => a - b)
+  .forEach(y => {
+    const opt = document.createElement("option");
+    opt.value = y;
+    opt.textContent = y;
+    anySel.appendChild(opt);
+  });
+
+function calcular() {
+  const any = anySel.value;
+  const anterior = Number(inAnt.value);
+  const actual   = Number(inAct.value);
+
+  if (!any || !isFinite(anterior) || !isFinite(actual) || anterior <= 0 || actual <= 0) {
+    resultat.innerHTML = '<span class="pac-perdua">Si us plau, emplena tots els camps amb valors vàlids.</span>';
+    return;
+  }
+
+  const ipcAnt = IPC[any];
+  const ipcAct = IPC[ANY_ACTUAL];
+
+  const equivalent       = (anterior / ipcAnt) * ipcAct;
+  const diff             = actual - equivalent;
+  const pctDiff          = (diff / equivalent) * 100;
+  const pujadaNecessaria = ((equivalent - actual) / actual) * 100;
+
+  if (diff < 0) {
+    resultat.innerHTML =
+      'Has <strong>perdut</strong> un <span class="pac-perdua">' + pct.format(Math.abs(pctDiff)) + '%</span> de poder adquisitiu ' +
+      '(equival a cobrar <span class="pac-perdua">' + eur.format(Math.abs(diff)) + ' €</span> menys a l\'any).<br><br>' +
+      'Per mantenir el poder adquisitiu del ' + any + ', el ' + ANY_ACTUAL + ' hauries de cobrar ' +
+      '<span class="pac-guany">' + eur.format(equivalent) + ' €</span>, una pujada del ' +
+      '<span class="pac-guany">' + pct.format(pujadaNecessaria) + '%</span> sobre el que cobres ara.';
+  } else if (diff > 0) {
+    resultat.innerHTML =
+      'Per mantenir el poder adquisitiu del ' + any + ', el ' + ANY_ACTUAL + ' hauries de cobrar ' +
+      '<span class="pac-guany">' + eur.format(equivalent) + ' €</span>.<br><br>' +
+      'Has <strong>guanyat</strong> un <span class="pac-guany">' + pct.format(pctDiff) + '%</span> de poder adquisitiu ' +
+      '(equival a cobrar <span class="pac-guany">' + eur.format(diff) + ' €</span> més a l\'any).';
+  } else {
+    resultat.textContent = 'El teu salari s\'ha ajustat exactament a l\'IPC. Has mantingut el teu poder adquisitiu intacte.';
+  }
+}
+
+btn.addEventListener("click", calcular);
+inAnt.addEventListener("keydown", e => { if (e.key === "Enter") calcular(); });
+inAct.addEventListener("keydown", e => { if (e.key === "Enter") calcular(); });

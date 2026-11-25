@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de poder adquisitiu</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <section class="pac-calc">
+    <div class="pac-intro">
+      <p>La inflació no és només una xifra: afecta directament el teu dia a dia i el teu salari. Ataca directament el teu poder adquisitiu amb el pas dels anys i condiciona directament les teves condicions materials de vida.</p>
+      <p>Aquesta calculadora et permet veure de manera ràpida i clara si, amb el pas dels anys, has guanyat o perdut poder adquisitiu. Introdueix el teu salari d'un any anterior i el teu salari actual, i descobreix quin impacte real ha tingut l'augment dels preus en la teva economia.</p>
+      <p class="pac-nota">* La dada de la inflació del 2026 és provisional, construïda a partir de la mitjana de les dades mensuals de la inflació registrades fins a l'octubre.</p>
+    </div>
+
+    <h3>Calcula la teva pèrdua de poder adquisitiu</h3>
+
+    <div class="pac-camps">
+      <div class="pac-camp">
+        <label for="pac-anyAnterior">Any del salari anterior</label>
+        <select id="pac-anyAnterior"></select>
+      </div>
+
+      <div class="pac-camp">
+        <label for="pac-salariAnterior">Salari brut anual de l'any seleccionat (€)</label>
+        <div class="pac-input-euro">
+          <input id="pac-salariAnterior" type="number" min="0" step="0.01" placeholder="Ex: 25000" inputmode="decimal">
+          <span aria-hidden="true">€</span>
+        </div>
+      </div>
+
+      <div class="pac-camp">
+        <label for="pac-salariActual">Salari brut anual <span class="pac-any-actual-label">2026</span> (€)</label>
+        <div class="pac-input-euro">
+          <input id="pac-salariActual" type="number" min="0" step="0.01" placeholder="Ex: 27000" inputmode="decimal">
+          <span aria-hidden="true">€</span>
+        </div>
+      </div>
+    </div>
+
+    <button id="pac-btnCalcular" type="button">Calcular</button>
+    <div id="pac-resultat" class="pac-resultat" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- ===================== FÓRMULA ===================== -->
+    <details class="pac-panel pac-formula-panel">
+      <summary>Com es calcula? (fórmula)</summary>
+      <div class="pac-panel-body">
+        <p>El càlcul ajusta el salari antic a l'IPC actual, i el compara amb el salari actual:</p>
+        <p class="pac-formula-line">
+          <code>salari equivalent <span class="pac-any-actual-label">2026</span> = (salari anterior ÷ IPC<sub>any anterior</sub>) × IPC<sub><span class="pac-any-actual-label">2026</span></sub></code>
+        </p>
+        <p class="pac-formula-line">
+          <code>diferència = salari actual − salari equivalent</code>
+        </p>
+        <p class="pac-formula-line">
+          <code>% poder adquisitiu = (diferència ÷ salari equivalent) × 100</code>
+        </p>
+
+        <div class="pac-formula-nums" id="pac-formula-nums" hidden>
+          <hr>
+          <p>Amb les teves dades:</p>
+          <ul>
+            <li>IPC <span data-field="any-anterior">—</span>: <span data-field="ipc-anterior">—</span></li>
+            <li>IPC <span data-field="any-actual">—</span>: <span data-field="ipc-actual">—</span></li>
+            <li>Salari equivalent: (<span data-field="salari-anterior">—</span> ÷ <span data-field="ipc-anterior-2">—</span>) × <span data-field="ipc-actual-2">—</span> = <strong><span data-field="equivalent">—</span> €</strong></li>
+            <li>Diferència: <span data-field="salari-actual">—</span> − <span data-field="equivalent-2">—</span> = <strong><span data-field="diferencia">—</span> €</strong></li>
+            <li>Variació: (<span data-field="diferencia-2">—</span> ÷ <span data-field="equivalent-3">—</span>) × 100 = <strong><span data-field="percentatge">—</span> %</strong></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===================== EDITOR IPC ===================== -->
+    <details class="pac-panel pac-ipc-panel">
+      <summary>Dades IPC (avançat / manteniment)</summary>
+      <div class="pac-panel-body">
+        <p class="pac-nota">Aquestes dades s'emmagatzemen al teu navegador (<code>localStorage</code>). No afecten els visitants del lloc.</p>
+
+        <form id="pac-ipc-form" class="pac-ipc-form">
+          <div class="pac-camp">
+            <label for="pac-ipc-any">Any</label>
+            <input id="pac-ipc-any" type="number" min="1990" max="2100" step="1" placeholder="Ex: 2026" required>
+          </div>
+          <div class="pac-camp">
+            <label for="pac-ipc-valor">IPC (base 2025 = 100)</label>
+            <input id="pac-ipc-valor" type="number" min="0" step="0.001" placeholder="Ex: 103.32" required>
+          </div>
+          <button type="submit">Desa / actualitza</button>
+        </form>
+
+        <p id="pac-ipc-msg" class="pac-ipc-msg" aria-live="polite"></p>
+
+        <div class="pac-ipc-table-wrap">
+          <table class="pac-ipc-table">
+            <thead>
+              <tr><th>Any</th><th>IPC</th><th></th></tr>
+            </thead>
+            <tbody id="pac-ipc-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="pac-ipc-actions">
+          <button type="button" id="pac-ipc-export">Exporta JSON</button>
+          <button type="button" id="pac-ipc-import-btn">Importa JSON</button>
+          <button type="button" id="pac-ipc-reset">Restaura valors per defecte</button>
+          <input type="file" id="pac-ipc-import-file" accept="application/json" hidden>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

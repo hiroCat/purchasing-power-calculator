@@ -1,0 +1,116 @@
+.pac-calc {
+  width: min(100%, 820px);
+  margin: 24px auto;
+  padding: 32px;
+  box-sizing: border-box;
+  color: #172033;
+  background: #fff9fa;
+  border: 1px solid #ead8dc;
+  border-radius: 8px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.pac-calc h3 {
+  margin: 0 0 24px;
+  color: #111827;
+  font-size: clamp(23px, 3vw, 29px);
+  line-height: 1.25;
+  font-weight: 750;
+}
+
+.pac-intro p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.pac-intro .pac-nota {
+  font-size: 13px;
+  color: #6b5560;
+}
+
+.pac-camps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+
+.pac-camp label {
+  display: block;
+  margin-bottom: 8px;
+  color: #172033;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.pac-camp select,
+.pac-input-euro input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  color: #172033;
+  background: #fff;
+  border: 1px solid #d6c2c7;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.pac-camp select:focus,
+.pac-input-euro input:focus {
+  outline: 3px solid rgb(225 29 46 / 16%);
+  border-color: #e11d2e;
+}
+
+.pac-input-euro { position: relative; }
+.pac-input-euro input { padding-right: 42px; }
+.pac-input-euro span {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  color: #8b6670;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.pac-calc button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 20px;
+  padding: 12px 18px;
+  color: #fff;
+  background: #e11d2e;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pac-calc button:hover  { background: #c91525; }
+.pac-calc button:active { transform: translateY(1px); }
+.pac-calc button:focus-visible {
+  outline: 3px solid rgb(225 29 46 / 30%);
+  outline-offset: 3px;
+}
+
+.pac-resultat {
+  margin-top: 20px;
+  color: #172033;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.pac-resultat:empty { display: none; }
+
+.pac-perdua { color: #c91525; }
+.pac-guany  { color: #16803c; }
+
+@media (max-width: 600px) {
+  .pac-calc { padding: 22px 18px; }
+  .pac-camps { grid-template-columns: 1fr; gap: 16px; }
+}
