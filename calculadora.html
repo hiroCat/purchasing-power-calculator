@@ -41,126 +41,124 @@
 </div>
 </div>
 <p><button id="pac-btnCalcular" type="button">Calcular</button></p>
-<div id="pac-resultat" class="pac-resultat" aria-live="polite" aria-atomic="true"> </div>
+<div id="pac-resultat" class="pac-resultat" aria-live="polite" aria-atomic="true"></div>
 </div>
-<p>
 <style>
-  .calculadora-pac {<br />
-    width: min(100%, 820px);<br />
-    margin: 24px auto;<br />
-    padding: 32px;<br />
-    box-sizing: border-box;<br />
-    color: #172033;<br />
-    background: #fff9fa;<br />
-    border: 1px solid #ead8dc;<br />
-    border-radius: 8px;<br />
-    font-family: Arial, Helvetica, sans-serif;<br />
-  }</p>
-<p>  .calculadora-pac h3 {<br />
-    margin: 0 0 24px;<br />
-    color: #111827;<br />
-    font-size: clamp(23px, 3vw, 29px);<br />
-    line-height: 1.25;<br />
-    font-weight: 750;<br />
-  }</p>
-<p>  .pac-camps {<br />
-    display: grid;<br />
-    grid-template-columns: repeat(2, minmax(0, 1fr));<br />
-    gap: 20px 16px;<br />
-  }</p>
-<p>  .pac-camp label {<br />
-    display: block;<br />
-    margin-bottom: 8px;<br />
-    color: #172033;<br />
-    font-size: 14px;<br />
-    line-height: 1.4;<br />
-    font-weight: 700;<br />
-  }</p>
-<p>  .pac-camp select,<br />
-  .pac-input-euro input {<br />
-    width: 100%;<br />
-    min-height: 46px;<br />
-    padding: 10px 12px;<br />
-    box-sizing: border-box;<br />
-    color: #172033;<br />
-    background: #fff;<br />
-    border: 1px solid #d6c2c7;<br />
-    border-radius: 4px;<br />
-    font: inherit;<br />
-    font-size: 16px;<br />
-  }</p>
-<p>  .pac-camp select:focus,<br />
-  .pac-input-euro input:focus {<br />
-    outline: 3px solid rgb(225 29 46 / 16%);<br />
-    border-color: #e11d2e;<br />
-  }</p>
-<p>  .pac-input-euro {<br />
-    position: relative;<br />
-  }</p>
-<p>  .pac-input-euro input {<br />
-    padding-right: 42px;<br />
-  }</p>
-<p>  .pac-input-euro span {<br />
-    position: absolute;<br />
-    top: 50%;<br />
-    right: 14px;<br />
-    color: #8b6670;<br />
-    transform: translateY(-50%);<br />
-    pointer-events: none;<br />
-  }</p>
-<p>  .calculadora-pac button {<br />
-    width: 100%;<br />
-    min-height: 46px;<br />
-    margin-top: 20px;<br />
-    padding: 12px 18px;<br />
-    color: #fff;<br />
-    background: #e11d2e;<br />
-    border: 0;<br />
-    border-radius: 4px;<br />
-    cursor: pointer;<br />
-    font: inherit;<br />
-    font-size: 16px;<br />
-    font-weight: 700;<br />
-    text-transform: uppercase;<br />
-    transition: background-color 0.2s ease, transform 0.2s ease;<br />
-  }</p>
-<p>  .calculadora-pac button:hover {<br />
-    background: #c91525;<br />
-  }</p>
-<p>  .calculadora-pac button:active {<br />
-    transform: translateY(1px);<br />
-  }</p>
-<p>  .calculadora-pac button:focus-visible {<br />
-    outline: 3px solid rgb(225 29 46 / 30%);<br />
-    outline-offset: 3px;<br />
-  }</p>
-<p>  .pac-resultat {<br />
-    margin-top: 20px;<br />
-    color: #172033;<br />
-    font-size: 16px;<br />
-    line-height: 1.65;<br />
-  }</p>
-<p>  .pac-resultat:empty {<br />
-    display: none;<br />
-  }</p>
-<p>  .pac-perdua {<br />
-    color: #c91525;<br />
-  }</p>
-<p>  .pac-guany {<br />
-    color: #16803c;<br />
-  }</p>
-<p>  @media (max-width: 600px) {<br />
-    .calculadora-pac {<br />
-      padding: 22px 18px;<br />
-    }</p>
-<p>    .pac-camps {<br />
-      grid-template-columns: 1fr;<br />
-      gap: 16px;<br />
-    }<br />
-  }<br />
+  .calculadora-pac {
+    width: min(100%, 820px);
+    margin: 24px auto;
+    padding: 32px;
+    box-sizing: border-box;
+    color: #172033;
+    background: #fff9fa;
+    border: 1px solid #ead8dc;
+    border-radius: 8px;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .calculadora-pac h3 {
+    margin: 0 0 24px;
+    color: #111827;
+    font-size: clamp(23px, 3vw, 29px);
+    line-height: 1.25;
+    font-weight: 750;
+  }
+  .pac-camps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+  .pac-camp label {
+    display: block;
+    margin-bottom: 8px;
+    color: #172033;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+  .pac-camp select,
+  .pac-input-euro input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    color: #172033;
+    background: #fff;
+    border: 1px solid #d6c2c7;
+    border-radius: 4px;
+    font: inherit;
+    font-size: 16px;
+  }
+  .pac-camp select:focus,
+  .pac-input-euro input:focus {
+    outline: 3px solid rgb(225 29 46 / 16%);
+    border-color: #e11d2e;
+  }
+  .pac-input-euro {
+    position: relative;
+  }
+  .pac-input-euro input {
+    padding-right: 42px;
+  }
+  .pac-input-euro span {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    color: #8b6670;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .calculadora-pac button {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 20px;
+    padding: 12px 18px;
+    color: #fff;
+    background: #e11d2e;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .calculadora-pac button:hover {
+    background: #c91525;
+  }
+  .calculadora-pac button:active {
+    transform: translateY(1px);
+  }
+  .calculadora-pac button:focus-visible {
+    outline: 3px solid rgb(225 29 46 / 30%);
+    outline-offset: 3px;
+  }
+  .pac-resultat {
+    margin-top: 20px;
+    color: #172033;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .pac-resultat:empty {
+    display: none;
+  }
+  .pac-perdua {
+    color: #c91525;
+  }
+  .pac-guany {
+    color: #16803c;
+  }
+  @media (max-width: 600px) {
+    .calculadora-pac {
+      padding: 22px 18px;
+    }
+    .pac-camps {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
 </style>
-</p>
-<p><script>
+<script>
   (function iniciarCalculadoraPAC() {
     const calcular = function () {
       const calculadores = document.querySelectorAll(".calculadora-pac");
@@ -259,9 +257,7 @@
               '<span class="pac-perdua">' +
               formatEuros.format(Math.abs(diferencia)) +
               " €</span> menys a l'any)." +
-              "<br>
-<br>
-" +
+              "<br><br>" +
               "Per mantenir el poder adquisitiu del " +
               any +
               ", el 2026 hauries de cobrar " +
@@ -279,9 +275,7 @@
               '<span class="pac-guany">' +
               formatEuros.format(salariEquivalent2026) +
               " €</span>." +
-              "<br>
-<br>
-" +
+              "<br><br>" +
               "Has <strong>guanyat</strong> un " +
               '<span class="pac-guany">' +
               formatPercentatge.format(percentatgeDiferencia) +
@@ -304,4 +298,4 @@
       calcular();
     }
   })();
-</script></p>
+</script>
