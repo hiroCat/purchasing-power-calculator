@@ -134,19 +134,52 @@
     outline-offset: 3px;
   }
   .pac-resultat {
-    margin-top: 20px;
+    margin-top: 24px;
+    padding: 20px 24px;
+    background: #ffffff;
+    border: 1px solid #ead8dc;
+    border-left: 4px solid #c91525;
+    border-radius: 6px;
     color: #172033;
-    font-size: 16px;
-    line-height: 1.65;
+    line-height: 1.55;
   }
   .pac-resultat:empty {
     display: none;
   }
+  .pac-resultat.es-guany {
+    border-left-color: #16803c;
+  }
+  .pac-resultat.es-neutre {
+    border-left-color: #4b5563;
+  }
+  .pac-resultat-titol {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #4b5563;
+  }
+  .pac-resultat-xifra {
+    margin: 0 0 14px;
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .pac-resultat-text {
+    margin: 0 0 10px;
+    font-size: 16px;
+  }
+  .pac-resultat-text:last-child {
+    margin-bottom: 0;
+  }
   .pac-perdua {
     color: #c91525;
+    font-weight: 700;
   }
   .pac-guany {
     color: #16803c;
+    font-weight: 700;
   }
   @media (max-width: 600px) {
     .calculadora-pac {
@@ -248,45 +281,46 @@
           const percentatgePujadaNecessaria =
             ((salariEquivalent2026 - salariActual) / salariActual) * 100;
 
+          resultatElement.classList.remove("es-guany", "es-neutre");
+
           if (diferencia < 0) {
             resultatElement.innerHTML =
-              "Has <strong>perdut</strong> un " +
-              '<span class="pac-perdua">' +
+              '<p class="pac-resultat-titol">Has perdut poder adquisitiu</p>' +
+              '<p class="pac-resultat-xifra pac-perdua">−' +
               formatPercentatge.format(Math.abs(percentatgeDiferencia)) +
-              "%</span> de poder adquisitiu (equival a cobrar " +
-              '<span class="pac-perdua">' +
+              " %</p>" +
+              '<p class="pac-resultat-text">Equival a cobrar <strong>' +
               formatEuros.format(Math.abs(diferencia)) +
-              " €</span> menys a l'any)." +
-              "<br><br>" +
-              "Per mantenir el poder adquisitiu del " +
+              " € menys</strong> a l'any.</p>" +
+              '<p class="pac-resultat-text">Per mantenir el poder adquisitiu del ' +
               any +
-              ", el 2026 hauries de cobrar " +
-              '<span class="pac-guany">' +
+              ", el 2026 hauries de cobrar <strong>" +
               formatEuros.format(salariEquivalent2026) +
-              " €</span>, una pujada del " +
-              '<span class="pac-guany">' +
+              " €</strong>, una pujada del <strong>" +
               formatPercentatge.format(percentatgePujadaNecessaria) +
-              "%</span> sobre el que cobres ara.";
+              " %</strong> sobre el que cobres ara.</p>";
           } else if (diferencia > 0) {
+            resultatElement.classList.add("es-guany");
             resultatElement.innerHTML =
-              "Per mantenir el poder adquisitiu del " +
-              any +
-              ", el 2026 hauries de cobrar " +
-              '<span class="pac-guany">' +
-              formatEuros.format(salariEquivalent2026) +
-              " €</span>." +
-              "<br><br>" +
-              "Has <strong>guanyat</strong> un " +
-              '<span class="pac-guany">' +
+              '<p class="pac-resultat-titol">Has guanyat poder adquisitiu</p>' +
+              '<p class="pac-resultat-xifra pac-guany">+' +
               formatPercentatge.format(percentatgeDiferencia) +
-              "%</span> de poder adquisitiu (equival a cobrar " +
-              '<span class="pac-guany">' +
+              " %</p>" +
+              '<p class="pac-resultat-text">Equival a cobrar <strong>' +
               formatEuros.format(diferencia) +
-              " €</span> més a l'any).";
+              " € més</strong> a l'any.</p>" +
+              '<p class="pac-resultat-text">Per mantenir el poder adquisitiu del ' +
+              any +
+              ", el 2026 hauries de cobrar <strong>" +
+              formatEuros.format(salariEquivalent2026) +
+              " €</strong>.</p>";
           } else {
+            resultatElement.classList.add("es-neutre");
             resultatElement.innerHTML =
-              "El teu salari s'ha ajustat exactament a l'IPC. " +
-              "Has mantingut el teu poder adquisitiu intacte.";
+              '<p class="pac-resultat-titol">Poder adquisitiu mantingut</p>' +
+              '<p class="pac-resultat-xifra">0,00 %</p>' +
+              '<p class="pac-resultat-text">El teu salari s\'ha ajustat exactament a l\'IPC. ' +
+              "Has mantingut el teu poder adquisitiu intacte.</p>";
           }
         });
       });
